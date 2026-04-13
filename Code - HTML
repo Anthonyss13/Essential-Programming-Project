@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleCycle Score</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #faf7f3, #f5ebe0);
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6d0f2b;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        h3 {
+            color: #6d0f2b;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8cfc4;
+            border-radius: 10px;
+            background: #fcfcfc;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #6d0f2b;
+            box-shadow: 0 0 0 3px rgba(109, 15, 43, 0.15);
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #6d0f2b, #8a183b);
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 28px 0 22px;
+            box-shadow: 0 8px 20px rgba(109, 15, 43, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(109, 15, 43, 0.32);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #fffafc, #fff);
+            border-left: 6px solid #6d0f2b;
+            padding: 24px;
+            margin-top: 10px;
+        }
+
+        #score {
+            color: #6d0f2b;
+            margin-bottom: 12px;
+            font-size: 1.8rem;
+        }
+
+        #feedback {
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        #tips ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        #tips li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .result-title {
+            color: #6d0f2b;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👗 StyleCycle Sustainability Score</h1>
+
+        <div class="card">
+            <h3>👕 Clothing Usage</h3>
+            <label>How often do you re-wear clothes?</label>
+            <select id="rewear">
+                <option value="often">Often</option>
+                <option value="sometimes">Sometimes</option>
+                <option value="rarely">Rarely</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h3>♻ Upcycling & Reuse</h3>
+            <label>Do you upcycle old clothes?</label>
+            <select id="upcycle">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Do you donate or swap clothes?</label>
+            <select id="donate">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h3>🛍 Shopping Behaviour</h3>
+            <label>How often do you buy new clothes?</label>
+            <select id="shopping">
+                <option value="often">Often</option>
+                <option value="sometimes">Sometimes</option>
+                <option value="rarely">Rarely</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h3>🧵 Care & Longevity</h3>
+            <label>How often do you repair or mend clothes instead of throwing them away?</label>
+            <select id="repair">
+                <option value="often">Often</option>
+                <option value="sometimes">Sometimes</option>
+                <option value="never">Never</option>
+            </select>
+        </div>
+
+        <button py-click="calculate_score">✨ Calculate My Score</button>
+
+        <div class="card result-card">
+            <div class="result-title">Your Result</div>
+            <h2 id="score"></h2>
+            <p id="feedback"></p>
+            <div id="tips"></div>
+        </div>
+    </div>
+
+    <script type="py" src="./main.py"></script>
+</body>
+</html>
